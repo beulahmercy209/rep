@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOL Clothing</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --surface: #181a20;
+      --surface-soft: #22252f;
+      --accent: #f8c84b;
+      --text: #f5f6fa;
+      --muted: #9aa0b4;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #2b2f3d 0%, #0f0f13 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: rgba(15, 15, 19, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.6rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 6rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(3rem, 5vw, 4.8rem);
+      margin-bottom: 1rem;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      max-width: 38rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-copy .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f0f13;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: rgba(255,255,255,0.14);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      position: relative;
+      min-height: 420px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(248,200,75,0.16), transparent 75%);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.35);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 1.75rem;
+      border-radius: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .collection {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.3rem;
+    }
+
+    .product {
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    }
+
+    .product img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 1.35rem;
+    }
+
+    .product-info h4 {
+      margin-bottom: 0.65rem;
+      font-size: 1.1rem;
+    }
+
+    .product-info span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .feature-grid img {
+      width: 100%;
+      border-radius: 26px;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+    }
+
+    .feature-copy h2 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+    }
+
+    .feature-copy p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .newsletter {
+      background: rgba(248,200,75,0.08);
+      border: 1px solid rgba(248,200,75,0.18);
+      border-radius: 28px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .newsletter input {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      outline: none;
+      margin-bottom: 1rem;
+    }
+
+    .newsletter button {
+      width: 100%;
+    }
+
+    footer {
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .feature-grid, .newsletter {
+        grid-template-columns: 1fr;
+      }
+
+      .stats, .collection {
+        grid-template-columns: 1fr;
+      }
+
+      nav a {
+        margin-left: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">FOL</div>
+    <nav>
+      <a href="#collection">Collection</a>
+      <a href="#story">Story</a>
+      <a href="#join">Join</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p style="color: var(--accent); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;">New season drop</p>
+        <h1>Modern streetwear made for every move.</h1>
+        <p>Discover premium pieces designed to blend bold style with effortless comfort. FOL brings confident silhouettes, sustainable fabrics, and timeless details to your wardrobe.</p>
+        <div class="buttons">
+          <a href="#collection" class="btn btn-primary">Shop the drop</a>
+          <a href="#story" class="btn btn-secondary">Learn more</a>
+        </div>
+        <div class="stats">
+          <div class="card">
+            <h3>Crafted Quality</h3>
+            <p>Every garment is finished with soft-touch materials and precise tailoring that lasts.</p>
+          </div>
+          <div class="card">
+            <h3>Limited Edition</h3>
+            <p>Seasonal releases with refined cuts and clean colorways for a curated closet.</p>
+          </div>
+          <div class="card">
+            <h3>Free Shipping</h3>
+            <p>Fast delivery and easy returns across the country on all orders.</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80" alt="Clothing brand hero" />
+      </div>
+    </section>
+
+    <section id="collection">
+      <h2 style="font-size: 2.4rem; margin-bottom: 1rem;">Featured collection</h2>
+      <div class="collection">
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80" alt="Signature jacket" />
+          <div class="product-info">
+            <h4>Signature Overshirt</h4>
+            <span>$98</span>
+          </div>
+        </article>
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd0e?auto=format&fit=crop&w=900&q=80" alt="Minimal hoodie" />
+          <div class="product-info">
+            <h4>Essential Hoodie</h4>
+            <span>$72</span>
+          </div>
+        </article>
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1530845641140-2824d3737c9b?auto=format&fit=crop&w=900&q=80" alt="Relaxed trousers" />
+          <div class="product-info">
+            <h4>Relaxed Trousers</h4>
+            <span>$82</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="feature-grid">
+      <div class="feature-copy">
+        <h2>Rooted in authenticity, built for everyday life.</h2>
+        <p>We create clothing for people who move between city, studio, and weekend plans without exchanging comfort for style. Every piece is inspired by clean lines, wearable texture, and honest design.</p>
+        <a class="btn btn-primary" href="#join">Become part of FOL</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1495121605193-b116b5b9c5d1?auto=format&fit=crop&w=1000&q=80" alt="Brand story" />
+    </section>
+
+    <section id="join" class="newsletter">
+      <div>
+        <h2 style="margin-bottom: 0.75rem;">Stay in the loop.</h2>
+        <p>Join the FOL community for early access to new drops, styling tips, and special offers.</p>
+      </div>
+      <div>
+        <input id="emailInput" type="email" placeholder="Enter your email" />
+        <button id="subscribeBtn" class="btn btn-primary">Subscribe</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    � 2026 FOL Clothing. Crafted for those who live boldly and dress thoughtfully.
+  </footer>
+
+  <script>
+    const subscribeBtn = document.getElementById('subscribeBtn');
+    const emailInput = document.getElementById('emailInput');
+
+    subscribeBtn.addEventListener('click', () => {
+      const email = emailInput.value.trim();
+      if (!email || !email.includes('@')) {
+        alert('Please enter a valid email address to subscribe.');
+        return;
+      }
+      emailInput.value = '';
+      alert('Thanks for joining the FOL community!');
+    });
+  </script>
+</body>
+</html>
